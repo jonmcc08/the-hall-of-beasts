@@ -18,16 +18,18 @@ class Adventurer(): # Instead of calling the class "Player", we call it Adventur
         time.sleep(1)
         if self.properties[1] > hp:
             self.properties[2] += 1
-            print(f"You defeated the monster and leveled up! \nYou are now LVL: {self.properties[2]}\n")
+            print(f"You defeated the monster and leveled up! \nYou are now LVL: {self.properties[2]}")
         elif self.properties[1] < hp:
             self.properties[0] -= 1
-            print(f"The monster posseses unimaginable strength and overpowers you! \nYou now have {self.properties[0]} HP left.\n")
+            print(f"The monster posseses unimaginable strength and overpowers you! \nYou now have {self.properties[0]} HP left.")
         elif self.properties[1] == hp:
-            print("You both posses the same level of strength causing a stalemate!\nNothing happens.\n")
+            print("You both posses the same level of strength causing a stalemate!\nNothing happens.")
+        time.sleep(1)
 
     def trap(self, trap):
         self.properties[0] -= trap
-        print(f"a trap and took 1 points of damage \n You now have {self.properties[0]} HP left.\n")
+        print(f"a trap and took 1 points of damage \nYou now have {self.properties[0]} HP left.")
+        time.sleep(1)
 
     def chest(self, found_item, stat):
         self.inventory[found_item + str(item.item_ID)] = stat 
@@ -38,7 +40,7 @@ class Adventurer(): # Instead of calling the class "Player", we call it Adventur
     def potion(self, found_item, stat):
         self.potions[found_item + str(item.item_ID)] = stat
 
-    def inventory_full(self, item_choice):
+    def inventory_full(self, item_choice, rarity, item_strenght):
         while True:
             choice = input(f"Your inventory is full, please decide on if you want to replace an item with {item_choice} or discard it (Discard/Replace)\n>").lower()
             if choice.startswith("r"):
@@ -50,13 +52,19 @@ class Adventurer(): # Instead of calling the class "Player", we call it Adventur
                         item_list.append(item_in_inventory)
                     try:
                         chosen_item = (int(input("> ")) - 1)
-                        if 1 <= chosen_item <= 5:
-                            print(f"You removed the item: {item_list(chosen_item)}: {self.inventory[item_list(chosen_item)]}")
+                        if 0 <= chosen_item <= 4:
+                            item_without_id = item_id_remover(item_list[(chosen_item)])
+                            print(f"You replaced the item: {item_without_id}: {self.inventory[item_list[(chosen_item)]]} with: {item_choice}: {rarity}.")
                             self.inventory.pop(item_list[(chosen_item)])
-                            break
+                            self.strenght(item_strenght)
+                            self.chest(item_choice, rarity)
+                        else: 
+                            continue
                     except ValueError:
                         print("ERROR! Invalid input, please try again.")
-                        # PROBLEM HÄR UPPE: MÅSTE FIXAS
+                        continue
+                    break
+                time.sleep(1)
                 break
             elif choice.startswith("d"):
                 print("You discared the item.")
@@ -153,25 +161,30 @@ class Item():
 
         if item_type == "STR":
             if len(adventurer.inventory) == 5:
-                adventurer.inventory_full(item_choice)
+                adventurer.inventory_full(item_choice, rarity, item_strenght)
             else:
                 adventurer.strenght(item_strenght)
                 adventurer.chest(item_choice, rarity)
         else:
             adventurer.potion(item_choice, rarity)
+        time.sleep(1)
 
 
     def inventory(self):
         i = 1
         for item_ID_inventory in adventurer.inventory.keys():
-            current_item = ""
-            for char in item_ID_inventory:
-                if char.isalpha():
-                    current_item += char
-                else:
-                    break
+            current_item = item_id_remover(item_ID_inventory)
             print(f"{i}. {current_item}: {adventurer.inventory[item_ID_inventory]}")
             i += 1
+        time.sleep(1)
+    
+    def potionsinv(self):
+        i = 1
+        for item_ID_inventory in adventurer.potions.keys():
+            current_item = item_id_remover(item_ID_inventory)
+            print(f"{i}. {current_item}: {adventurer.potions[item_ID_inventory]}")
+            i += 1 
+        time.sleep(1)
 
 
 
@@ -184,6 +197,15 @@ def story_printing(string, seconds):
         print(char, end="", flush=True)
         time.sleep(seconds)
     print()
+
+def item_id_remover(string):
+    new_string = ""
+    for char in string:
+        if char.isalpha():
+            new_string += char
+        else:
+            break
+    return new_string
 
 # Story
 story_printing("The game starts with you waking up on the floor infront of 3 doors.", 0.07)
@@ -200,21 +222,21 @@ story_printing(f"Welcome to the Hall of Beasts, {adventurer.name}", 0.1)
 
 # While Loop
 while True:    
-    door_choice = input("""What's your choice?\n[A] Door 1 (To the left)\n[B] Door 2 (Forward)\n[C] Door 3 (To the right)\n[D] See adventurer stats\n[E] See adventurer inventory\n[F] See/Use Potions\n> """).lower()
+    door_choice = input("""\nWhat's your choice?\n[A] Door 1 (To the left)\n[B] Door 2 (Forward)\n[C] Door 3 (To the right)\n[D] See adventurer stats\n[E] See adventurer inventory\n[F] See/Use Potions\n> """).lower()
 
     door_choice_result = random.randint(1, 101) # Changing ods to %
 
     if door_choice == "a":
-        print(f"You open door 1 and found", end=" ")
+        print(f"\nYou open door 1 and found", end=" ")
     
     elif door_choice == "b":
-        print(f"You open door 2 and found", end=" ")
+        print(f"\nYou open door 2 and found", end=" ")
     
     elif door_choice == "c":
-        print(f"You open door 3 and found", end=" ")
+        print(f"\nYou open door 3 and found", end=" ")
 
     elif door_choice == "d":
-        print(f"""Current HP: {adventurer.properties[0]}\nCurrent STR: {adventurer.properties[1]}\nCurrent LVL: {adventurer.properties[2]}\n""")
+        print(f"\nCurrent HP: {adventurer.properties[0]}\nCurrent STR: {adventurer.properties[1]}\nCurrent LVL: {adventurer.properties[2]}")
         continue
     
     elif door_choice == "e":
@@ -222,7 +244,8 @@ while True:
         continue
 
     elif door_choice == "f":
-        pass # FIXAR SENARE
+        item.potionsinv() # FIXAR SENARE
+        continue
 
     else:
         print("ERROR! Invalid input, please try again.")
@@ -234,14 +257,9 @@ while True:
     elif door_choice_result <= 50:
         item.chest()
         
-    elif door_choice_result <= 100:
+    else:
         monster_health = monster_hp_calculation()
         adventurer.monster(monster_health)
-
-        
-    else:
-        print("ERROR! Invalid input, please try again.") 
-        continue 
     
     if adventurer.properties[0] <= 0:
         print("You have reached 0 HP and died!")
