@@ -244,7 +244,7 @@ while True:
         continue
 
     elif door_choice == "f":
-        item.potionsinv() # FIXAR SENARE
+        item.potionsinv()
         continue
 
     else:

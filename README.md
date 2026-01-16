@@ -1,1 +1,3 @@
-"# the-hall-of-beasts" 
+Spelet är fungerande men flera funktioner som vi ville lägga till senare hade vi inte tid med. Vi har gjort så att man kan köra spelet. Man kör som en character som för välja mellan tre dörrar och så är det en slumpviss chans över vad som kommer hända. Du kommer antingen få möta ett monster, hitta en kista eller hamna i en fälla.
+
+Det som inte fungerar är slutet av spelet, där vi planerade att lägga till en boss-fight, men den hann vi inte med. Så man kan köra fram till själva bossen. Det finns också potions som vi planerade att lägga till som man kunde använda, men det ända man kan göra nu är att se hur många man har (de räknas inte som en inventory item för att det är för att heala, där vi ansåg att det inte passar i det vanliga inventoriet). Allt annat borde fungera som vanligt.
